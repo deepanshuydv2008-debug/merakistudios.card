@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deepanshu Yadav | MERAKI STUDIOS</title>
+<meta name="description" content="Digital business card of Deepanshu Yadav, Founder of MERAKI STUDIOS.">
+<meta name="theme-color" content="#050a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Montserrat','system-ui','sans-serif'], mono: ['JetBrains Mono','ui-monospace','monospace'] } } } };
+</script>
+<style>
+:root{
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --t:280ms;
+  --bg:#050a14; --text:#e9f2ff; --muted:#9db2d0; --faint:#6f86a8;
+  --glass:linear-gradient(160deg,rgba(168,208,255,.13),rgba(120,160,255,.05) 55%,rgba(255,255,255,.04));
+  --glass-solid:rgba(10,18,34,.82);
+  --border:rgba(186,230,253,.17);
+  --spec:rgba(255,255,255,.35);
+  --shadow:0 18px 50px -18px rgba(0,0,0,.7);
+  --glow:rgba(186,230,253,.75);
+  --halo:rgba(147,197,253,.30);
+  --accent:#7dc4ff;
+  --a1:rgba(56,120,255,.34); --a2:rgba(125,211,252,.20); --a3:rgba(99,102,241,.26);
+}
+html[data-theme="light"]{
+  --bg:#eef4fc; --text:#0c1a33; --muted:#42587a; --faint:#667b9b;
+  --glass:linear-gradient(160deg,rgba(255,255,255,.82),rgba(235,244,255,.55));
+  --glass-solid:rgba(246,250,255,.92);
+  --border:rgba(70,120,200,.20);
+  --spec:rgba(255,255,255,.95);
+  --shadow:0 18px 44px -20px rgba(40,80,150,.35);
+  --glow:rgba(186,230,253,.95);
+  --halo:rgba(59,130,246,.28);
+  --accent:#1d62d6;
+  --a1:rgba(96,165,250,.45); --a2:rgba(186,230,253,.75); --a3:rgba(165,180,252,.40);
+}
+*{-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);transition:background var(--t) var(--ease)}
+body{margin:0;min-height:100vh;font-family:'Montserrat',system-ui,sans-serif;color:var(--text);background:transparent;transition:color var(--t) var(--ease);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg);transition:background var(--t) var(--ease)}
+.ambient i{position:absolute;border-radius:50%;filter:blur(90px);transition:background var(--t) var(--ease)}
+.ambient i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:var(--a1)}
+.ambient i:nth-child(2){width:46vmax;height:46vmax;right:-18vmax;top:22vh;background:var(--a3)}
+.ambient i:nth-child(3){width:44vmax;height:44vmax;left:8vmax;bottom:-24vmax;background:var(--a2)}
+.ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.04) 50%,transparent 60%)}
+
+.glass{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow),inset 0 1px 0 var(--spec);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease),background var(--t) var(--ease)}
+.interactive{cursor:pointer}
+.interactive:hover,.interactive:focus-visible,.interactive:active{border-color:var(--glow);box-shadow:var(--shadow),inset 0 1px 0 var(--spec),0 0 0 1px var(--glow),0 0 26px var(--halo);outline:none}
+.interactive:hover{transform:translateY(-2px)}
+.interactive:active{transform:scale(.98)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.65rem;width:100%;padding:.95rem 1rem;font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.btn.primary{background:linear-gradient(160deg,rgba(96,165,250,.40),rgba(56,120,255,.16));}
+html[data-theme="light"] .btn.primary{background:linear-gradient(160deg,rgba(147,197,253,.75),rgba(219,234,254,.7))}
+.mono{font-family:'JetBrains Mono',monospace}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent);opacity:.55}
+
+.slot{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.empty{border:1px dashed var(--border)}
+.slot.empty img{display:none}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;padding:.7rem 1.1rem;font-size:.68rem;letter-spacing:.14em;font-weight:600;text-transform:uppercase;border-radius:999px;background:var(--glass-solid);color:var(--text);border:1px solid var(--glow);box-shadow:0 0 22px var(--halo);transition:opacity var(--t) var(--ease),transform var(--t) var(--ease);backdrop-filter:blur(18px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.overlay-bg{position:fixed;inset:0;z-index:50;background:rgba(2,6,16,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity var(--t) var(--ease),visibility 0s linear var(--t)}
+.overlay-bg.open{opacity:1;visibility:visible;transition:opacity var(--t) var(--ease)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow:auto;margin:0 auto;max-width:560px;border-radius:26px 26px 0 0;background:var(--glass-solid);transform:translateY(105%);visibility:hidden;transition:transform 360ms var(--ease),visibility 0s linear 360ms;padding-bottom:env(safe-area-inset-bottom)}
+#sheet.open{transform:translateY(0);visibility:visible;transition:transform 360ms var(--ease)}
+#modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:1.25rem;visibility:hidden;opacity:0;transition:opacity var(--t) var(--ease),visibility 0s linear var(--t)}
+#modal.open{visibility:visible;opacity:1;transition:opacity var(--t) var(--ease)}
+.flip-scene{perspective:1400px;width:min(92vw,420px);aspect-ratio:1.75/1}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 700ms var(--ease)}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#04070e;border:1px solid rgba(186,230,253,.28);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.3);color:#e9f2ff}
+.face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#0a1226,#050a14 60%,#0b1a3a);display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:5%}
+.dark-glass{--glass:linear-gradient(160deg,rgba(168,208,255,.13),rgba(120,160,255,.05));--border:rgba(186,230,253,.22);--text:#e9f2ff;--accent:#7dc4ff;--spec:rgba(255,255,255,.35);--glow:rgba(186,230,253,.75);--halo:rgba(147,197,253,.30);--shadow:0 18px 50px -18px rgba(0,0,0,.7);background:var(--glass)}
+.badge{font-size:.58rem;letter-spacing:.14em;font-weight:600;padding:.28rem .6rem;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  .interactive:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main id="page" class="mx-auto w-full max-w-[480px] px-4 pb-10 pt-4">
+
+  <div class="flex justify-end mb-3">
+    <button id="themeBtn" type="button" class="glass interactive flex items-center gap-2 px-3.5 py-2 text-[.65rem] font-semibold tracking-[.14em] uppercase" style="border-radius:999px" aria-label="Switch to day theme">
+      <i data-lucide="sun" id="themeIcon" class="w-4 h-4" style="color:var(--accent)"></i>
+      <span id="themeLabel">Day</span>
+    </button>
+  </div>
+
+  <header class="glass p-3 text-center">
+    <div class="slot glass" id="headerSlot" style="aspect-ratio:3/2;border-radius:16px;background:#04070e">
+      <img data-asset="headerImage" alt="MERAKI STUDIOS — Building systems for real world">
+    </div>
+    <div class="divider my-5 mx-6"></div>
+    <h1 class="text-[1.15rem] font-extrabold tracking-[.2em]">DEEPANSHU YADAV</h1>
+    <p class="mono mt-1.5 mb-2 text-[.7rem] tracking-[.35em]" style="color:var(--accent)">FOUNDER</p>
+  </header>
+
+  <section class="glass mt-4 p-5" aria-labelledby="about-h">
+    <h2 id="about-h" class="sr-only">About the studio</h2>
+    <div class="space-y-4 text-[.86rem] leading-relaxed">
+      <div>
+        <p class="mono text-[.62rem] tracking-[.22em] mb-1" style="color:var(--accent)">RIGHT NOW</p>
+        <p style="color:var(--text)">We build fast, modern websites and web applications for businesses that need to work well from day one.</p>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <p class="mono text-[.62rem] tracking-[.22em] mb-1" style="color:var(--accent)">NEXT</p>
+        <p style="color:var(--muted)">Expanding into SaaS products, AI agents, and AI-powered business systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mt-4 grid grid-cols-2 gap-3" aria-label="Actions">
+    <button id="saveBtn" type="button" class="glass interactive btn primary col-span-2"><i data-lucide="user-plus"></i><span id="saveLabel">Save Contact</span></button>
+    <a id="waBtn" class="glass interactive btn col-span-2" target="_blank" rel="noopener noreferrer" href="#"><i data-lucide="message-circle"></i>WhatsApp Us</a>
+    <a class="glass interactive btn flex-col !gap-1.5 !py-4" href="tel:+919380589429"><i data-lucide="phone"></i><span>Call</span><span class="mono normal-case tracking-normal text-[.7rem] font-medium" style="color:var(--muted)">+91 93805 89429</span></a>
+    <a class="glass interactive btn flex-col !gap-1.5 !py-4" href="mailto:merakistudios28@gmail.com"><i data-lucide="mail"></i><span>Email</span><span class="mono normal-case tracking-normal text-[.6rem] font-medium break-all text-center" style="color:var(--muted)">merakistudios28@gmail.com</span></a>
+    <button id="workBtn" type="button" class="glass interactive btn col-span-2" aria-haspopup="dialog"><i data-lucide="layout-grid"></i>View Sample Work</button>
+    <button id="cardBtn" type="button" class="glass interactive btn col-span-2" aria-haspopup="dialog"><i data-lucide="credit-card"></i>View Physical Card</button>
+  </nav>
+
+  <footer class="glass mt-4 p-5 text-center">
+    <div class="slot glass mx-auto" id="qrSlot" style="width:148px;height:148px;border-radius:16px;background:#fff;padding:8px">
+      <img data-asset="qrCodeImage" alt="QR code to open this card" style="object-fit:contain">
+    </div>
+    <p class="mono mt-3 text-[.62rem] tracking-[.22em]" style="color:var(--muted)">SCAN TO OPEN THIS CARD</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <button id="shareBtn" type="button" class="glass interactive btn !text-[.66rem]"><i data-lucide="share-2"></i>Share Card</button>
+      <button id="copyBtn" type="button" class="glass interactive btn !text-[.66rem]"><i data-lucide="link"></i><span id="copyLabel">Copy Link</span></button>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="backdrop" class="overlay-bg" aria-hidden="true"></div>
+
+<!-- Sample work sheet -->
+<section id="sheet" class="glass" role="dialog" aria-modal="true" aria-labelledby="sheet-h" tabindex="-1">
+  <div class="p-5">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="sheet-h" class="text-[.8rem] font-bold tracking-[.18em] uppercase">Sample Work</h2>
+      <button type="button" class="glass interactive flex items-center justify-center w-10 h-10" style="border-radius:999px" data-close aria-label="Close sample work"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <ul id="workList" class="space-y-3"></ul>
+  </div>
+</section>
+
+<!-- Physical card modal -->
+<div id="modal" role="dialog" aria-modal="true" aria-label="Physical card preview" tabindex="-1">
+  <div class="flip-scene">
+    <div class="flip-inner" id="flipInner">
+      <div class="face front">
+        <div class="slot w-full h-full" id="cardFrontSlot"><img data-asset="cardFrontImage" alt="MERAKI STUDIOS card front"></div>
+      </div>
+      <div class="face back">
+        <div class="min-w-0">
+          <p class="mono text-[.52rem] tracking-[.3em]" style="color:#7dc4ff">MERAKI STUDIOS</p>
+          <p class="mt-2 text-[.82rem] font-extrabold tracking-[.14em]">DEEPANSHU YADAV</p>
+          <p class="mono text-[.55rem] tracking-[.3em] mt-1" style="color:#7dc4ff">FOUNDER</p>
+          <div class="mt-3 space-y-1 mono text-[.58rem]" style="color:#b9cbe6">
+            <p>+91 93805 89429</p>
+            <p class="break-all">merakistudios28@gmail.com</p>
+          </div>
+        </div>
+        <div class="slot flex-none" style="width:30%;aspect-ratio:1;border-radius:10px;background:#fff;padding:4px;border:1px dashed rgba(186,230,253,.35)" id="qrCardSlot">
+          <img data-asset="qrCodeImage" alt="QR code" style="object-fit:contain">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex gap-3 dark-glass-wrap">
+    <button id="flipBtn" type="button" class="glass interactive btn dark-glass !w-auto px-6"><i data-lucide="rotate-3d"></i>Flip Card</button>
+    <button type="button" class="glass interactive btn dark-glass !w-auto px-6" data-close><i data-lucide="x"></i>Close</button>
+  </div>
+</div>
+
+<script>
+
+const ASSETS = {
+  headerImage: 'brand-card.png',   // line 224 (or .jpg if your file ends in .jpg)
+  cardFrontImage: 'brand-card.png',// line 225 (or .jpg if your file ends in .jpg)
+  qrCodeImage: ''                   // line 226
+};
+
+const CONTACT = {
+  name: 'DEEPANSHU YADAV', first: 'Deepanshu', last: 'Yadav', org: 'MERAKI STUDIOS', title: 'FOUNDER',
+  phone: '+919380589429', email: 'merakistudios28@gmail.com', wa: '919380589429',
+  msg: 'Hi MERAKI STUDIOS, I came across your digital card and would like to discuss building a website or system for my business.'
+};
+const WORK = [
+  { title: 'CLINIC LIVE-STATUS & BOOKING SYSTEMS', icon: 'stethoscope', url: null },
+  { title: 'MODERN BUSINESS & RETAIL WEB PLATFORMS', icon: 'store', url: null },
+  { title: 'CUSTOM AI & WORKFLOW AUTOMATION', icon: 'workflow', url: null }
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const root = document.documentElement;
+
+/* ---------- Image slots ---------- */
+document.querySelectorAll('img[data-asset]').forEach(img => {
+  const slot = img.closest('.slot');
+  const src = ASSETS[img.dataset.asset];
+  const empty = () => { slot && slot.classList.add('empty'); img.removeAttribute('src'); };
+  img.addEventListener('error', empty);
+  img.addEventListener('load', () => slot && slot.classList.remove('empty'));
+  if (src) img.src = src; else empty();
+});
+
+/* ---------- Theme ---------- */
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  const light = t === 'light';
+  $('#themeLabel').textContent = light ? 'Night' : 'Day';
+  $('#themeBtn').setAttribute('aria-label', light ? 'Switch to night theme' : 'Switch to day theme');
+  const holder = $('#themeBtn');
+  holder.querySelector('svg, i').outerHTML = `<i data-lucide="${light ? 'moon' : 'sun'}" id="themeIcon" class="w-4 h-4" style="color:var(--accent)"></i>`;
+  lucide.createIcons();
+  document.querySelector('meta[name="theme-color"]').content = light ? '#eef4fc' : '#050a14';
+}
+let theme = 'dark';
+try { theme = localStorage.getItem('meraki-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+$('#themeBtn').addEventListener('click', () => {
+  theme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('meraki-theme', theme); } catch (e) {}
+  applyTheme(theme);
+});
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function flash(labelEl, text, original) {
+  labelEl.textContent = text;
+  setTimeout(() => (labelEl.textContent = original), 1800);
+}
+
+/* ---------- WhatsApp ---------- */
+$('#waBtn').href = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(CONTACT.msg)}`;
+
+/* ---------- vCard ---------- */
+$('#saveBtn').addEventListener('click', () => {
+  const vcf = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    `N:${CONTACT.last};${CONTACT.first};;;`,
+    'FN:Deepanshu Yadav',
+    'ORG:Meraki Studios',
+    'TITLE:Founder',
+    `TEL;TYPE=CELL,VOICE:${CONTACT.phone}`,
+    `EMAIL;TYPE=INTERNET,WORK:${CONTACT.email}`,
+    `URL:${location.href.split('#')[0]}`,
+    'END:VCARD'
+  ].join('\r\n') + '\r\n';
+  const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Deepanshu-Yadav-Meraki-Studios.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  flash($('#saveLabel'), 'CONTACT SAVED', 'Save Contact');
+  toast('CONTACT SAVED');
+});
+
+/* ---------- Share / copy ---------- */
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+const cardUrl = () => location.href.split('#')[0];
+$('#copyBtn').addEventListener('click', async () => {
+  const ok = await copyText(cardUrl());
+  if (ok) { flash($('#copyLabel'), 'COPIED!', 'Copy Link'); toast('LINK COPIED'); } else toast('COPY FAILED — COPY FROM ADDRESS BAR');
+});
+$('#shareBtn').addEventListener('click', async () => {
+  const data = { title: 'Deepanshu Yadav | MERAKI STUDIOS', text: 'Digital card of Deepanshu Yadav, Founder at MERAKI STUDIOS.', url: cardUrl() };
+  if (navigator.share) {
+    try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyText(cardUrl());
+  toast(ok ? 'LINK COPIED TO SHARE' : 'COPY FAILED — COPY FROM ADDRESS BAR');
+});
+
+/* ---------- Sample work list ---------- */
+$('#workList').innerHTML = WORK.map(w => {
+  const live = !!w.url;
+  const inner = `
+    <span class="flex items-center justify-center w-10 h-10 flex-none rounded-xl" style="border:1px solid var(--border)"><i data-lucide="${w.icon}" class="w-[18px] h-[18px]" style="color:var(--accent)"></i></span>
+    <span class="flex-1 text-left text-[.7rem] font-semibold tracking-[.1em] leading-snug">${w.title}</span>
+    <span class="badge mono">${live ? 'VIEW' : 'COMING SOON'}</span>`;
+  return live
+    ? `<li><a class="glass interactive flex items-center gap-3 p-3.5" href="${w.url}" target="_blank" rel="noopener noreferrer">${inner}</a></li>`
+    : `<li><div class="glass flex items-center gap-3 p-3.5" aria-disabled="true">${inner}</div></li>`;
+}).join('');
+
+/* ---------- Overlays ---------- */
+let active = null, lastFocus = null;
+const backdrop = $('#backdrop'), sheet = $('#sheet'), modal = $('#modal');
+const focusables = el => [...el.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter(n => !n.disabled && n.offsetParent !== null || n === el);
+
+function openOverlay(el) {
+  if (active) return;
+  active = el; lastFocus = document.activeElement;
+  document.body.style.overflow = 'hidden';
+  $('#page').setAttribute('aria-hidden', 'true');
+  backdrop.classList.add('open'); el.classList.add('open');
+  setTimeout(() => { const f = focusables(el).find(n => n !== el) || el; f.focus({ preventScroll: true }); }, 60);
+}
+function closeOverlay() {
+  if (!active) return;
+  const el = active; active = null;
+  el.classList.remove('open'); backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+  $('#page').removeAttribute('aria-hidden');
+  if (el === modal) { $('#flipInner').classList.remove('flipped'); }
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+$('#workBtn').addEventListener('click', () => openOverlay(sheet));
+$('#cardBtn').addEventListener('click', () => openOverlay(modal));
+backdrop.addEventListener('click', closeOverlay);
+modal.addEventListener('click', e => { if (e.target === modal) closeOverlay(); });
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeOverlay));
+$('#flipBtn').addEventListener('click', () => $('#flipInner').classList.toggle('flipped'));
+document.addEventListener('keydown', e => {
+  if (!active) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeOverlay(); return; }
+  if (e.key === 'Tab') {
+    const f = focusables(active).filter(n => n !== active);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === active)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+applyTheme(theme);
+lucide.createIcons();
+</script>
+</body>
+</html>
